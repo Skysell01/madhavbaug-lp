@@ -68,22 +68,25 @@ header.scrolled{box-shadow:0 8px 28px rgba(0,103,137,.1);background:rgba(255,255
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#F4F9FB 0%,#FFFFFF 62%);padding:32px 0 44px}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 9s ease-in-out infinite;pointer-events:none}
+.hero-media{position:absolute;top:0;left:0;right:0;height:470px;z-index:0;pointer-events:none;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 18%;opacity:.92}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,249,251,.74) 0%,rgba(255,255,255,.78) 65%,#FFFFFF 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.3;animation:float 9s ease-in-out infinite;pointer-events:none;z-index:1}
 .b1{width:280px;height:280px;background:#006789;top:-90px;right:-80px}
-.b2{width:240px;height:240px;background:#9A1330;bottom:-100px;left:-70px;animation-delay:-4s;opacity:.2}
-.hero-ring{position:absolute;width:440px;height:440px;border-radius:50%;border:1px dashed rgba(0,103,137,.14);top:-140px;left:-140px;animation:spinSlow 48s linear infinite;pointer-events:none}
-.hero .wrap{position:relative;display:grid;gap:26px}
-.tag{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #D5E6EC;color:#006789;font-size:12px;font-weight:500;padding:6px 13px;border-radius:50px;box-shadow:0 4px 14px rgba(0,103,137,.08)}
+.b2{width:240px;height:240px;background:#9A1330;bottom:-100px;left:-70px;animation-delay:-4s;opacity:.18}
+.hero-ring{position:absolute;width:440px;height:440px;border-radius:50%;border:1px dashed rgba(0,103,137,.14);top:-140px;left:-140px;animation:spinSlow 48s linear infinite;pointer-events:none;z-index:1}
+.hero .wrap{position:relative;z-index:2;display:grid;gap:26px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border:1px solid #D5E6EC;color:#006789;font-size:12px;font-weight:500;padding:6px 13px;border-radius:50px;box-shadow:0 4px 14px rgba(0,103,137,.08)}
 .dot{width:8px;height:8px;border-radius:50%;background:#2EAF6B;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.3}}
-.hero h1{font-size:30px;margin:14px 0 10px}
+.hero h1{font-size:30px;margin:14px 0 10px;text-shadow:0 2px 16px rgba(255,255,255,.95),0 1px 3px rgba(255,255,255,.9)}
 .hero h1 span{color:#9A1330;position:relative;display:inline-block}
-.hero p.lead{font-size:14.5px;color:#4A5B65;max-width:520px}
-.ecg{width:100%;max-width:340px;height:44px;margin-top:14px;filter:drop-shadow(0 3px 6px rgba(154,19,48,.18))}
+.hero p.lead{font-size:14.5px;color:#1F333E;font-weight:500;max-width:520px;text-shadow:0 1px 12px rgba(255,255,255,.96)}
+.ecg{width:100%;max-width:340px;height:44px;margin-top:14px;filter:drop-shadow(0 2px 8px rgba(255,255,255,.95)) drop-shadow(0 3px 6px rgba(154,19,48,.18))}
 .ecg path{fill:none;stroke:#9A1330;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ecg 2.8s linear infinite}
 @keyframes ecg{0%{stroke-dashoffset:420}65%,100%{stroke-dashoffset:0}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chips span{font-size:12px;background:#FFFFFF;border:1px solid #E3EEF2;padding:6px 12px;border-radius:50px;color:#1B2A33;transition:transform .25s,border-color .25s,box-shadow .25s}
+.chips span{font-size:12px;background:rgba(255,255,255,.94);border:1px solid #E3EEF2;padding:6px 12px;border-radius:50px;color:#1B2A33;transition:transform .25s,border-color .25s,box-shadow .25s}
 .chips span:hover{transform:translateY(-2px);border-color:#006789;box-shadow:0 6px 14px rgba(0,103,137,.1)}
 .chips span:before{content:"✓ ";color:#006789;font-weight:700}
 
@@ -213,6 +216,8 @@ footer p{margin:4px 0}
   .wrap{padding:0 24px}.sec{padding:72px 0}
   h2{font-size:34px}.sec-head{margin-bottom:40px}
   .hero{padding:56px 0 72px}
+  .hero-media{width:60%;right:auto;height:100%;bottom:0}
+  .hero-media::after{background:linear-gradient(95deg,rgba(255,255,255,.78) 0%,rgba(244,249,251,.72) 55%,rgba(244,249,251,.92) 86%,#FFFFFF 100%),linear-gradient(180deg,rgba(244,249,251,.2) 0%,transparent 35%,transparent 78%,rgba(255,255,255,.85) 100%)}
   .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:48px}
   .hero h1{font-size:46px}.hero p.lead{font-size:16px}
   .card{padding:26px 24px}
@@ -245,6 +250,7 @@ footer p{margin:4px 0}
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true"><img src="assets/hero-doctor.jpg" alt=""></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="hero-ring"></div>
   <div class="wrap">
     <div>
