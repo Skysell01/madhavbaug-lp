@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhavbaug | Tele & Video Consultation with Ayurveda Doctors</title>
+<meta name="description" content="Book a tele or video consultation with Madhavbaug doctors. Evidence-based Ayurvedic medicine with modern diagnostics for heart disease, diabetes, hypertension and obesity.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239A1330'/%3E%3Cpath d='M12 34h10l4-12 6 22 5-14 4 4h11' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* COLORS (hardcoded): maroon #9A1330 | teal #006789 | dark text #1B2A33 | soft bg #F4F9FB */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',Arial,sans-serif;color:#1B2A33;background:#FFFFFF;line-height:1.4;overflow-x:hidden;padding-bottom:64px}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;font-weight:600}
+h2{font-size:24px;color:#1B2A33}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#006789;margin-bottom:8px}
+.sec{padding:48px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 28px}
+.sec-head p{color:#5A6B75;font-size:14px;margin-top:8px}
+
+/* Scroll progress bar */
+.scroll-prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#006789,#9A1330);transition:width .1s linear;pointer-events:none}
+
+/* Reveal animations */
+.rv,.rv-l,.rv-r,.rv-z{opacity:0;transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.rv{transform:translateY(28px)}
+.rv-l{transform:translateX(-34px)}
+.rv-r{transform:translateX(34px)}
+.rv-z{transform:scale(.93)}
+.rv.in,.rv-l.in,.rv-r.in,.rv-z.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* Gentle floating & ambient keyframes */
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(22px,-26px) scale(1.06)}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes shine{0%{left:-120%}35%,100%{left:140%}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(154,19,48,.45)}70%{box-shadow:0 0 0 14px rgba(154,19,48,0)}100%{box-shadow:0 0 0 0 rgba(154,19,48,0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+
+/* Buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:15px;border-radius:50px;padding:13px 24px;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,background .25s}
+.btn-m{background:#9A1330;color:#FFFFFF;box-shadow:0 8px 20px rgba(154,19,48,.28)}
+.btn-m:hover{background:#7F0F27;transform:translateY(-2px);box-shadow:0 12px 26px rgba(154,19,48,.36)}
+.btn-m:active{transform:translateY(0) scale(.98)}
+.btn-m::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);animation:shine 4.2s infinite}
+.btn-o{background:#FFFFFF;color:#006789;border:1.5px solid #006789}
+.btn-o:hover{background:#006789;color:#FFFFFF}
+.pulse{animation:pulse 2.2s infinite}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #E3EEF2;transition:box-shadow .3s ease,background .3s ease}
+header.scrolled{box-shadow:0 8px 28px rgba(0,103,137,.1);background:rgba(255,255,255,.98)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+/* REPLACE: logo URL */
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo img{height:38px;width:auto}
+.logo-fallback{display:none;align-items:center;gap:8px;font-weight:700;font-size:18px;color:#9A1330}
+.logo-fallback i{width:10px;height:10px;border-radius:50%;background:#006789;display:inline-block}
+.nav .btn{padding:9px 16px;font-size:13px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#F4F9FB 0%,#FFFFFF 62%);padding:32px 0 44px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 9s ease-in-out infinite;pointer-events:none}
+.b1{width:280px;height:280px;background:#006789;top:-90px;right:-80px}
+.b2{width:240px;height:240px;background:#9A1330;bottom:-100px;left:-70px;animation-delay:-4s;opacity:.2}
+.hero-ring{position:absolute;width:440px;height:440px;border-radius:50%;border:1px dashed rgba(0,103,137,.14);top:-140px;left:-140px;animation:spinSlow 48s linear infinite;pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:26px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #D5E6EC;color:#006789;font-size:12px;font-weight:500;padding:6px 13px;border-radius:50px;box-shadow:0 4px 14px rgba(0,103,137,.08)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2EAF6B;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{font-size:30px;margin:14px 0 10px}
+.hero h1 span{color:#9A1330;position:relative;display:inline-block}
+.hero p.lead{font-size:14.5px;color:#4A5B65;max-width:520px}
+.ecg{width:100%;max-width:340px;height:44px;margin-top:14px;filter:drop-shadow(0 3px 6px rgba(154,19,48,.18))}
+.ecg path{fill:none;stroke:#9A1330;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ecg 2.8s linear infinite}
+@keyframes ecg{0%{stroke-dashoffset:420}65%,100%{stroke-dashoffset:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:12px;background:#FFFFFF;border:1px solid #E3EEF2;padding:6px 12px;border-radius:50px;color:#1B2A33;transition:transform .25s,border-color .25s,box-shadow .25s}
+.chips span:hover{transform:translateY(-2px);border-color:#006789;box-shadow:0 6px 14px rgba(0,103,137,.1)}
+.chips span:before{content:"✓ ";color:#006789;font-weight:700}
+
+/* Hero trust mini-strip with doctor/patient thumbnails */
+.trust-strip{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:8px 14px 8px 8px;background:rgba(255,255,255,.92);border:1px solid #D5E6EC;border-radius:50px;box-shadow:0 10px 24px rgba(0,103,137,.08);animation:floatSlow 5.5s ease-in-out infinite}
+.avatars{display:flex;align-items:center}
+.avatars img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #FFFFFF;margin-left:-10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.avatars img:first-child{margin-left:0}
+.trust-txt{font-size:12px;color:#4A5B65;line-height:1.25}
+.trust-txt b{display:block;color:#1B2A33;font-size:12.5px}
+
+/* Form card */
+.card{background:#FFFFFF;border-radius:20px;padding:20px 18px;box-shadow:0 18px 50px rgba(0,103,137,.16);border:1px solid #E3EEF2;position:relative;transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{box-shadow:0 22px 56px rgba(0,103,137,.2)}
+.card h3{font-size:19px}
+.card .sub{font-size:12.5px;color:#5A6B75;margin:4px 0 14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.modes input{display:none}
+.modes label{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:13px;font-weight:500;padding:10px 6px;border:1.5px solid #D5E6EC;border-radius:12px;cursor:pointer;transition:all .25s cubic-bezier(.22,1,.36,1);color:#4A5B65}
+.modes label:hover{border-color:#006789;background:#F4F9FB}
+.modes label b{font-size:20px;line-height:1}
+.modes input:checked+label{border-color:#9A1330;background:#FDF3F5;color:#9A1330;transform:scale(1.03);box-shadow:0 6px 16px rgba(154,19,48,.12)}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:12px;font-weight:500;margin-bottom:4px;color:#4A5B65}
+.f input{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #D5E6EC;border-radius:12px;outline:none;transition:.25s;background:#F9FCFD}
+.f input:focus{border-color:#006789;background:#FFFFFF;box-shadow:0 0 0 4px rgba(0,103,137,.1)}
+.f input.err{border-color:#D32F2F;animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.card .btn{width:100%;margin-top:4px}
+.note{font-size:11px;color:#7A8A93;text-align:center;margin-top:8px}
+.ok{display:none;text-align:center;padding:18px 6px}
+.ok.show{display:block;animation:pop .5s ease}
+.ok .tick{width:64px;height:64px;border-radius:50%;background:#E6F6EE;color:#2EAF6B;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+
+/* Stats */
+.stats{background:linear-gradient(120deg,#006789,#005370);color:#FFFFFF;padding:32px 0;position:relative;overflow:hidden}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;text-align:center;position:relative}
+.stat{padding:8px 4px;border-radius:12px;transition:transform .3s ease,background .3s ease}
+.stat:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+.stat b{display:block;font-size:28px;font-weight:700;line-height:1.1}
+.stat b.done{animation:pop .4s ease}
+.stat span{font-size:12.5px;opacity:.9}
+.stat:last-child{grid-column:1/-1}
+.stats small{display:block;text-align:center;font-size:11px;opacity:.75;margin-top:18px}
+
+/* Consult modes */
+.two{display:grid;gap:16px}
+.mode{background:#F4F9FB;border-radius:20px;padding:14px 14px 22px;border:1px solid #E3EEF2;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.mode:hover{transform:translateY(-7px);box-shadow:0 18px 40px rgba(0,103,137,.15)}
+.mode-media{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#DDECF1;margin-bottom:14px}
+.mode-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.mode:hover .mode-media img{transform:scale(1.06)}
+.mode-badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:#006789;font-size:11px;font-weight:600;padding:5px 11px;border-radius:50px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.mode-body{padding:0 6px}
+.ico{width:46px;height:46px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px;box-shadow:0 6px 16px rgba(0,103,137,.12);animation:bob 4s ease-in-out infinite}
+.mode .ico{margin-top:-36px;position:relative;z-index:2;border:2px solid #F4F9FB}
+.mode h3{font-size:18px;margin-bottom:6px}
+.mode p{font-size:13.5px;color:#5A6B75}
+
+/* Programmes */
+.soft{background:#F4F9FB}
+.progs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prog{background:#FFFFFF;border-radius:18px;padding:10px 10px 18px;border:1px solid #E3EEF2;text-align:center;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;position:relative;overflow:hidden}
+.prog:before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#9A1330,#006789);transition:width .45s ease;z-index:3}
+.prog:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,103,137,.14)}
+.prog:hover:before{width:100%}
+.prog-media{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#E3EEF2;margin-bottom:12px}
+.prog-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.prog:hover .prog-media img{transform:scale(1.08)}
+.prog .ico{width:42px;height:42px;font-size:20px;margin:-32px auto 8px;position:relative;z-index:2;border:2px solid #FFFFFF}
+.prog h3{font-size:14.5px;margin-bottom:4px;padding:0 4px}
+.prog p{font-size:12px;color:#5A6B75;padding:0 4px}
+
+/* Steps */
+.steps-wrap{position:relative}
+.steps{display:grid;gap:18px;position:relative}
+.step{background:#FFFFFF;border:1px solid #E3EEF2;border-radius:18px;padding:22px 18px;position:relative;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.step:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(0,103,137,.12);border-color:#B7D7E2}
+.num{position:absolute;top:-14px;left:18px;width:32px;height:32px;border-radius:50%;background:#9A1330;color:#FFFFFF;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(154,19,48,.32);transition:transform .3s ease}
+.step:hover .num{transform:scale(1.14)}
+.step h3{font-size:16.5px;margin:6px 0 8px;color:#006789}
+.step li{list-style:none;font-size:13px;color:#4A5B65;padding:3px 0 3px 20px;position:relative}
+.step li:before{content:"✓";position:absolute;left:0;color:#9A1330;font-weight:700}
+
+/* About */
+.about{display:grid;gap:24px;align-items:center}
+.about-frame{position:relative}
+.about-img{border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#006789,#9A1330);min-height:240px;box-shadow:0 18px 40px rgba(0,103,137,.18)}
+.about-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.about-frame:hover .about-img img{transform:scale(1.04)}
+.about-badge{position:absolute;bottom:14px;left:14px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);padding:10px 14px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.14);border:1px solid #E3EEF2;animation:floatSlow 4.8s ease-in-out infinite}
+.about-badge b{display:block;font-size:14px;color:#9A1330;line-height:1.15}
+.about-badge span{font-size:11.5px;color:#4A5B65}
+.about p{font-size:14px;color:#4A5B65;margin:10px 0}
+.team{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #E3EEF2;border-radius:50px;padding:6px 14px 6px 6px;transition:transform .25s ease,box-shadow .25s ease}
+.doc:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,103,137,.12)}
+.av{width:34px;height:34px;border-radius:50%;background:#006789;color:#FFFFFF;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.doc b{display:block;font-size:12.5px;line-height:1.2}
+.doc small{font-size:11px;color:#5A6B75}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#9A1330,#6F0E23);color:#FFFFFF;text-align:center;padding:46px 0;position:relative;overflow:hidden}
+.cta:before,.cta:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);animation:float 8s ease-in-out infinite;pointer-events:none}
+.cta:before{width:260px;height:260px;top:-100px;right:-60px}
+.cta:after{width:200px;height:200px;bottom:-90px;left:-50px;animation-delay:-4s}
+.cta h2{color:#FFFFFF;font-size:24px;position:relative}
+.cta p{font-size:14px;opacity:.92;margin:8px auto 20px;max-width:480px;position:relative}
+.cta .btn{background:#FFFFFF;color:#9A1330;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.cta .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 32px rgba(0,0,0,.28)}
+
+/* Footer */
+footer{background:#10222B;color:#B7C7CF;padding:28px 0;font-size:12.5px}
+footer a{color:#FFFFFF}
+.disc{border:1px solid #28404B;border-radius:12px;padding:12px 14px;margin-bottom:16px;line-height:1.5}
+footer p{margin:4px 0}
+
+/* Sticky mobile bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px;background:#FFFFFF;box-shadow:0 -6px 20px rgba(0,0,0,.1)}
+.bar .btn{padding:11px 8px;font-size:14px}
+
+/* Desktop */
+@media(min-width:820px){
+  body{padding-bottom:0}.bar{display:none}
+  .wrap{padding:0 24px}.sec{padding:72px 0}
+  h2{font-size:34px}.sec-head{margin-bottom:40px}
+  .hero{padding:56px 0 72px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:48px}
+  .hero h1{font-size:46px}.hero p.lead{font-size:16px}
+  .card{padding:26px 24px}
+  .stat-grid{grid-template-columns:repeat(5,1fr)}.stat:last-child{grid-column:auto}
+  .stat b{font-size:34px}
+  .two{grid-template-columns:1fr 1fr;gap:24px}
+  .progs{grid-template-columns:repeat(4,1fr);gap:18px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:22px}
+  .steps::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:repeating-linear-gradient(90deg,#9A1330 0 8px,transparent 8px 16px);opacity:.32;z-index:0}
+  .about{grid-template-columns:1fr 1fr;gap:56px}
+  .about-img{min-height:380px}
+  .cta h2{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rv-l,.rv-r,.rv-z{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="scroll-prog" id="scrollProg"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <!-- REPLACE: logo image URL (currently pulled from madhavbaug.org) -->
+    <a class="logo" href="#top">
+      <img src="https://madhavbaug.org/assets/logo.png" alt="Madhavbaug - Advanced Ayurveda Clinics and Hospitals" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+      <span class="logo-fallback"><i></i>Madhavbaug</span>
+    </a>
+    <!-- REPLACE: phone number -->
+    <a class="btn btn-m" href="tel:+917688830111">📞 Call Now</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="hero-ring"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag rv"><i class="dot"></i> Tele & Video Consultation</span>
+      <h1 class="rv d1">Consult a Madhavbaug doctor, <span>from the comfort of home</span></h1>
+      <p class="lead rv d2">Evidence-based Ayurvedic medicine combined with modern diagnostics for heart disease, diabetes, hypertension and obesity, without surgery.</p>
+      <svg class="ecg rv d2" viewBox="0 0 340 44"><path d="M0 22 H80 L92 22 L102 6 L114 40 L124 22 H170 L182 22 L192 10 L202 34 L212 22 H340"/></svg>
+      <div class="chips rv d3"><span>Heart Disease</span><span>Diabetes</span><span>Hypertension</span><span>Obesity</span></div>
+      <div class="trust-strip rv d4">
+        <div class="avatars">
+          <img src="assets/tele-consult.jpg" alt="Ayurvedic doctor on tele consultation">
+          <img src="assets/about-clinic.jpg" alt="Madhavbaug physician with patient">
+          <img src="assets/video-consult.jpg" alt="Online video consultation">
+        </div>
+        <div class="trust-txt"><b>650+ Ayurvedic Physicians</b>Available for online consultation</div>
+      </div>
+    </div>
+
+    <!-- LEAD FORM -->
+    <div class="card rv-z d2" id="book">
+      <div id="formBox">
+        <h3>Book Your Consultation</h3>
+        <p class="sub">Share your details and our team will get in touch.</p>
+        <form id="leadForm" novalidate>
+          <div class="modes">
+            <input type="radio" name="mode" id="m1" value="Tele Consultation" checked>
+            <label for="m1"><b>📞</b>Tele Consultation</label>
+            <input type="radio" name="mode" id="m2" value="Video Call Consultation">
+            <label for="m2"><b>🎥</b>Video Call</label>
+          </div>
+          <div class="f"><label for="nm">Full Name</label><input id="nm" name="name" type="text" placeholder="Enter your name" autocomplete="name"></div>
+          <div class="f"><label for="ph">Contact Number</label><input id="ph" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div>
+          <div class="f"><label for="ct">City</label><input id="ct" name="city" type="text" placeholder="Your city" autocomplete="address-level2"></div>
+          <button class="btn btn-m pulse" type="submit" id="sbtn">Request Consultation</button>
+          <p class="note">🔒 Your details are kept private.</p>
+        </form>
+      </div>
+      <div class="ok" id="okBox">
+        <div class="tick">✓</div>
+        <h3>Thank you!</h3>
+        <p class="sub" style="margin-top:6px">Your request has been received. Our team will contact you shortly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS: all figures taken from madhavbaug.org homepage -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat rv"><b data-count="1000000">0</b><span>Patients Served</span></div>
+      <div class="stat rv d1"><b data-count="600000">0</b><span>Lives Transformed</span></div>
+      <div class="stat rv d2"><b data-count="200">0</b><span>Research Papers Published</span></div>
+      <div class="stat rv d3"><b data-count="650">0</b><span>Ayurvedic Physicians</span></div>
+      <div class="stat rv d4"><b data-count="350">0</b><span>Clinics & Hospitals</span></div>
+    </div>
+    <small>Results based on clinical data; individual outcomes may vary. Source: madhavbaug.org</small>
+  </div>
+</section>
+
+<!-- CONSULT MODES -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Consult Online</span><h2>Choose How You Want to Connect</h2><p>Speak with Madhavbaug's Ayurvedic physicians on a call or face to face on video.</p></div>
+    <div class="two">
+      <div class="mode rv-l">
+        <div class="mode-media">
+          <img src="assets/tele-consult.jpg" alt="Madhavbaug doctor on a tele consultation call" loading="lazy">
+          <span class="mode-badge">Phone Call</span>
+        </div>
+        <div class="mode-body">
+          <div class="ico">📞</div>
+          <h3>Tele Consultation</h3>
+          <p>Talk to a Madhavbaug doctor over a phone call about your condition and treatment options.</p>
+        </div>
+      </div>
+      <div class="mode rv-r d1">
+        <div class="mode-media">
+          <img src="assets/video-consult.jpg" alt="Patient having a video call consultation from home" loading="lazy">
+          <span class="mode-badge">Face-to-Face Video</span>
+        </div>
+        <div class="mode-body">
+          <div class="ico">🎥</div>
+          <h3>Video Call Consultation</h3>
+          <p>Connect face to face with a Madhavbaug doctor on a video call, wherever you are.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="sec soft">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">What We Treat</span><h2>Evidence-Based Care for Chronic Conditions</h2></div>
+    <div class="progs">
+      <div class="prog rv-z">
+        <div class="prog-media"><img src="assets/prog-heart.jpg" alt="Heart disease care and morning walk wellness" loading="lazy"></div>
+        <div class="ico">❤️</div>
+        <h3>Heart Disease</h3>
+        <p>Non-surgical care to ease heart load and support heart health.</p>
+      </div>
+      <div class="prog rv-z d1">
+        <div class="prog-media"><img src="assets/prog-diabetes.jpg" alt="Ayurvedic nutrition and herbs for diabetes reversal" loading="lazy"></div>
+        <div class="ico">🩸</div>
+        <h3>Diabetes</h3>
+        <p>Doctor-led programme for Type 2 diabetes reversal.</p>
+      </div>
+      <div class="prog rv-z d2">
+        <div class="prog-media"><img src="assets/prog-hypertension.jpg" alt="Mindfulness and breathing therapy for hypertension" loading="lazy"></div>
+        <div class="ico">💓</div>
+        <h3>Hypertension</h3>
+        <p>Therapies targeting the root cause of high blood pressure.</p>
+      </div>
+      <div class="prog rv-z d3">
+        <div class="prog-media"><img src="assets/prog-obesity.jpg" alt="Guided activity and nutrition for healthy weight management" loading="lazy"></div>
+        <div class="ico">⚖️</div>
+        <h3>Obesity</h3>
+        <p>Diet plans, guided activity and nutrition for healthy weight loss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec">
+  <div class="wrap steps-wrap">
+    <div class="sec-head rv"><span class="eyebrow">How It Works</span><h2>Your Step-by-Step Pathway to Lasting Health</h2></div>
+    <div class="steps">
+      <div class="step rv"><span class="num">1</span><h3>Diagnose and Measure</h3><ul><li>Powermap Health Risk Assessment</li><li>Stress ECG / TMT</li><li>Ambulatory Blood Pressure Monitoring</li><li>Blood Sugar and Metabolic Testing</li></ul></div>
+      <div class="step rv d1"><span class="num">2</span><h3>Treat Through Integrated Care</h3><ul><li>Sampurna Hruday Shuddhikaran for heart health</li><li>Comprehensive care for Type 2 diabetes</li><li>Panchakarma Therapies</li><li>Hypertension and obesity programmes</li></ul></div>
+      <div class="step rv d2"><span class="num">3</span><h3>Track, Improve & Sustain</h3><ul><li>Personalised Diet Plans</li><li>Guided Exercise and Cardio-Rehab</li><li>Digital Health Tracking</li><li>Regular Doctor Follow-Up</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec soft">
+  <div class="wrap about">
+    <div class="about-frame rv-l">
+      <div class="about-img">
+        <img src="assets/about-clinic.jpg" alt="Madhavbaug physician caring for a patient" loading="lazy">
+      </div>
+      <div class="about-badge">
+        <b>350+ Clinics & Hospitals</b>
+        <span>Integrated Ayurveda &amp; Diagnostics</span>
+      </div>
+    </div>
+    <div class="rv-r d1">
+      <span class="eyebrow">About Madhavbaug</span>
+      <h2>Trusted Ayurveda & Modern Medicine Network</h2>
+      <p>Madhavbaug combines ancient healing with modern diagnostics, using root cause analysis and a clinically validated blend of evidence-based Ayurvedic medicine, personalised nutrition and digital health tracking.</p>
+      <p>Founded and led by Dr. Rohit Sane (Founder & CEO), with 350+ clinics and hospitals across India.</p>
+      <div class="team">
+        <div class="doc"><span class="av">GA</span><div><b>Dr Gurudatta Amin</b><small>Chief Medical Officer</small></div></div>
+        <div class="doc"><span class="av">PG</span><div><b>Dr. Pravin Ghadigaonkar</b><small>Head of Medical Operations</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2 class="rv">Start Your Journey to a Medicine-Free Life</h2>
+    <p class="rv d1">Don't just manage your condition. Overcome it. Take the first step with a doctor consultation.</p>
+    <a href="#book" class="btn rv-z d2">Book a Consultation</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="disc"><b style="color:#FFFFFF">Medical Disclaimer:</b> Madhavbaug programmes are not a replacement for emergency medical care. In case of chest pain, severe breathlessness, stroke symptoms, unconsciousness or any emergency, please visit the nearest hospital immediately.</div>
+    <p>Corporate Office: 1702-1706, 17th Floor, Mahavir Business Park, Opp. Eternity Mall, Teen Haath Naka, LBS Marg, Thane West, Maharashtra 400604</p>
+    <p>📞 <a href="tel:+917688830111">+91 76888 30111</a> &nbsp;|&nbsp; <a href="https://madhavbaug.org/" target="_blank" rel="noopener">madhavbaug.org</a></p>
+    <p>©2026 Madhavbaug. All Rights Reserved. <a href="https://madhavbaug.org/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> • <a href="https://madhavbaug.org/term-and-condition" target="_blank" rel="noopener">Terms of Use</a></p>
+  </div>
+</footer>
+
+<!-- Sticky mobile bar -->
+<div class="bar">
+  <a class="btn btn-o" href="tel:+917688830111">📞 Call</a>
+  <a class="btn btn-m" href="#book">Book Now</a>
+</div>
+
+<script>
+/* ===== Scroll progress & sticky header shadow ===== */
+var prog=document.getElementById('scrollProg'),hdr=document.getElementById('hdr'),ticking=false;
+function onScroll(){
+  if(ticking)return;
+  ticking=true;
+  requestAnimationFrame(function(){
+    var h=document.documentElement,st=h.scrollTop||document.body.scrollTop,sh=h.scrollHeight-h.clientHeight;
+    prog.style.width=(sh>0?(st/sh)*100:0)+'%';
+    hdr.classList.toggle('scrolled',st>20);
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+
+/* ===== Scroll reveal ===== */
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-z').forEach(function(el){io.observe(el)});
+
+/* ===== Count-up stats ===== */
+var co=new IntersectionObserver(function(e){e.forEach(function(x){
+  if(!x.isIntersecting)return;
+  var el=x.target,end=+el.dataset.count,t0=null,dur=1800;
+  function tick(t){t0=t0||t;var p=Math.min((t-t0)/dur,1),v=Math.floor(end*(1-Math.pow(1-p,3)));
+    el.textContent=v.toLocaleString('en-US')+(p>=1?' +':'');
+    if(p<1)requestAnimationFrame(tick);else el.classList.add('done')}
+  requestAnimationFrame(tick);co.unobserve(el)})},{threshold:.45});
+document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+
+/* ===== Lead form ===== */
+/* REPLACE: your endpoint (Google Apps Script / Zapier / Make / CRM webhook). Leave '' to test without sending. */
+var FORM_ENDPOINT='';
+
+var form=document.getElementById('leadForm');
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var n=form.name,p=form.phone,c=form.city,ok=true;
+  [n,p,c].forEach(function(i){i.classList.remove('err')});
+  if(n.value.trim().length<2){n.classList.add('err');ok=false}
+  if(!/^[6-9]\d{9}$/.test(p.value.trim())){p.classList.add('err');ok=false}
+  if(c.value.trim().length<2){c.classList.add('err');ok=false}
+  if(!ok)return;
+
+  var q=new URLSearchParams(location.search);
+  var data={name:n.value.trim(),phone:p.value.trim(),city:c.value.trim(),
+    mode:form.mode.value,source:q.get('utm_source')||'',campaign:q.get('utm_campaign')||'',page:location.href};
+
+  var btn=document.getElementById('sbtn');btn.disabled=true;btn.textContent='Sending...';
+  function done(){
+    document.getElementById('formBox').style.display='none';
+    document.getElementById('okBox').classList.add('show');
+    /* OPTIONAL: fire conversion events here, e.g. fbq('track','Lead'); gtag('event','generate_lead'); */
+  }
+  if(!FORM_ENDPOINT){setTimeout(done,700);return}
+  fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+    .then(done).catch(function(){btn.disabled=false;btn.textContent='Request Consultation';alert('Something went wrong. Please call +91 76888 30111.')});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "madhavbaug-lp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Madhavbaug Tele & Video Consultation Landing Page",
+  "scripts": {
+    "dev": "serve . -l 8080",
+    "build": "node scripts/build.mjs",
+    "preview": "serve dist -l 4173",
+    "deploy": "vercel",
+    "deploy:prod": "vercel --prod"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
