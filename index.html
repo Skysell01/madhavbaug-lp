@@ -113,6 +113,8 @@ header.scrolled{box-shadow:0 8px 28px rgba(0,103,137,.1);background:rgba(255,255
 .f input.err{border-color:#D32F2F;animation:shake .35s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .card .btn{width:100%;margin-top:4px}
+.form-alert{display:none;margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:#FDF2F2;border:1px solid #F5C2C7;color:#9A1330;font-size:12.5px;font-weight:500;text-align:center}
+.form-alert.show{display:block;animation:shake .35s ease}
 .note{font-size:11px;color:#7A8A93;text-align:center;margin-top:8px}
 .ok{display:none;text-align:center;padding:18px 6px}
 .ok.show{display:block;animation:pop .5s ease}
@@ -277,6 +279,7 @@ footer p{margin:4px 0}
           <div class="f"><label for="nm">Full Name</label><input id="nm" name="name" type="text" placeholder="Enter your name" autocomplete="name"></div>
           <div class="f"><label for="ph">Contact Number</label><input id="ph" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div>
           <div class="f"><label for="ct">City</label><input id="ct" name="city" type="text" placeholder="Your city" autocomplete="address-level2"></div>
+          <div class="form-alert" id="formAlert" role="alert"></div>
           <button class="btn btn-m pulse" type="submit" id="sbtn">Request Consultation</button>
           <p class="note">🔒 Your details are kept private.</p>
         </form>
@@ -459,13 +462,13 @@ var co=new IntersectionObserver(function(e){e.forEach(function(x){
 document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
 
 /* ===== Lead form ===== */
-/* REPLACE: your endpoint (Google Apps Script / Zapier / Make / CRM webhook). Leave '' to test without sending. */
-var FORM_ENDPOINT='';
+var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycby9dPyH5irXnyM3qJ14IGbe4rjVHjRZmH5-r1GCnu-AIJfkovilMQoTugFm1qurD5q0/exec';
 
-var form=document.getElementById('leadForm');
+var form=document.getElementById('leadForm'),alertBox=document.getElementById('formAlert');
 form.addEventListener('submit',function(ev){
   ev.preventDefault();
   var n=form.name,p=form.phone,c=form.city,ok=true;
+  alertBox.classList.remove('show');alertBox.textContent='';
   [n,p,c].forEach(function(i){i.classList.remove('err')});
   if(n.value.trim().length<2){n.classList.add('err');ok=false}
   if(!/^[6-9]\d{9}$/.test(p.value.trim())){p.classList.add('err');ok=false}
@@ -477,14 +480,35 @@ form.addEventListener('submit',function(ev){
     mode:form.mode.value,source:q.get('utm_source')||'',campaign:q.get('utm_campaign')||'',page:location.href};
 
   var btn=document.getElementById('sbtn');btn.disabled=true;btn.textContent='Sending...';
+  function resetBtn(){btn.disabled=false;btn.textContent='Request Consultation';}
+  function showAlert(msg){
+    alertBox.textContent=msg;
+    alertBox.classList.add('show');
+    alert(msg);
+  }
   function done(){
     document.getElementById('formBox').style.display='none';
     document.getElementById('okBox').classList.add('show');
     /* OPTIONAL: fire conversion events here, e.g. fbq('track','Lead'); gtag('event','generate_lead'); */
   }
   if(!FORM_ENDPOINT){setTimeout(done,700);return}
-  fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-    .then(done).catch(function(){btn.disabled=false;btn.textContent='Request Consultation';alert('Something went wrong. Please call +91 76888 30111.')});
+  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+    .then(function(r){return r.json()})
+    .then(function(res){
+      if(res&&res.status==='duplicate'){
+        resetBtn();
+        p.classList.add('err');
+        showAlert(res.message||'You already submitted. Please wait for 24 hours.');
+        return;
+      }
+      if(res&&res.status==='error'){
+        resetBtn();
+        showAlert(res.message||'Something went wrong. Please try again.');
+        return;
+      }
+      done();
+    })
+    .catch(function(){resetBtn();showAlert('Something went wrong. Please call +91 76888 30111.')});
 });
 </script>
 </body>
