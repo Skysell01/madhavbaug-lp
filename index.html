@@ -190,6 +190,20 @@ header.scrolled{box-shadow:0 8px 28px rgba(0,103,137,.1);background:rgba(255,255
 .doc b{display:block;font-size:12.5px;line-height:1.2}
 .doc small{font-size:11px;color:#5A6B75}
 
+/* Medical Experts Carousel */
+.experts-wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.exp-stage{position:relative;overflow:hidden;padding:8px 2px 14px}
+.exp-track{display:flex;gap:16px;will-change:transform}
+.exp-card{flex:0 0 calc((100% - 16px)/2);text-align:center;transition:transform .3s ease}
+.exp-card:hover{transform:translateY(-6px)}
+.exp-photo{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#DCE4EC,#EEF3F7);border:1px solid #DDE7EE;box-shadow:0 8px 22px rgba(0,103,137,.08);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
+.exp-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.exp-card:hover .exp-photo img{transform:scale(1.04)}
+.exp-card h3{font-size:15px;font-weight:600;color:#006789;line-height:1.25;margin-bottom:4px}
+.exp-card p{font-size:12.5px;color:#5A6B75;line-height:1.35}
+@media(min-width:640px){.exp-card{flex:0 0 calc((100% - 32px)/3)}}
+@media(min-width:980px){.experts-wrap{padding:0 24px}.exp-card{flex:0 0 calc((100% - 64px)/5)}}
+
 /* CTA */
 .cta{background:linear-gradient(135deg,#9A1330,#6F0E23);color:#FFFFFF;text-align:center;padding:46px 0;position:relative;overflow:hidden}
 .cta:before,.cta:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);animation:float 8s ease-in-out infinite;pointer-events:none}
@@ -428,6 +442,16 @@ fbq('track', 'PageView');
   </div>
 </section>
 
+<!-- MEDICAL EXPERTS -->
+<section class="sec" id="experts">
+  <div class="experts-wrap">
+    <div class="sec-head rv"><span class="eyebrow">Our Leadership &amp; Doctors</span><h2>Meet Our Medical Experts</h2></div>
+    <div class="exp-stage rv d1" id="expStage">
+      <div class="exp-track" id="expTrack"></div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta">
   <div class="wrap">
@@ -530,6 +554,85 @@ form.addEventListener('submit',function(ev){
     })
     .catch(function(){resetBtn();showAlert('Something went wrong. Please call +91 76888 30111.')});
 });
+
+/* ===== Meet Our Medical Experts (5-card left-to-right loop) ===== */
+(function(){
+  var EXPERTS=[
+    {name:'Dr. Priyadarshini Bhalekar',role:'Zonal Medical Head',initials:'PB',img:''},
+    {name:'Dr. Cinni Vijay Pandey',role:'Regional Medical Head',initials:'CP',img:''},
+    {name:'Dr Gurudatta Amin',role:'Chief Medical Officer',initials:'GA',img:''},
+    {name:'Dr. Pravin Ghadigaonkar',role:'Head Of Medical Operations',initials:'PG',img:''},
+    {name:'Dr. Rohit Sane',role:'Founder & CEO',initials:'RS',img:''}
+  ];
+  var stage=document.getElementById('expStage'),track=document.getElementById('expTrack');
+  if(!stage||!track)return;
+
+  function placeholderSvg(initials){
+    var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'>"
+      +"<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#DCE5ED'/><stop offset='100%' stop-color='#EEF4F8'/></linearGradient></defs>"
+      +"<rect width='300' height='300' fill='url(#g)'/>"
+      +"<circle cx='150' cy='112' r='44' fill='#B9CAD6'/>"
+      +"<path d='M74 268c8-46 38-74 76-74s68 28 76 74' fill='#B9CAD6'/>"
+      +"<text x='150' y='125' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='32' font-weight='600' fill='#006789'>"+initials+"</text>"
+      +"</svg>";
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  }
+
+  var items=[];
+  for(var r=0;r<3;r++){for(var i=0;i<EXPERTS.length;i++){items.push(EXPERTS[i]);}}
+  track.innerHTML=items.map(function(d){
+    var ph=placeholderSvg(d.initials);
+    var src=d.img||ph;
+    return '<article class="exp-card">'
+      +'<div class="exp-photo"><img src="'+src+'" alt="'+d.name+'" onerror="this.onerror=null;this.src=\''+ph+'\'"></div>'
+      +'<h3>'+d.name+'</h3>'
+      +'<p>'+d.role+'</p>'
+      +'</article>';
+  }).join('');
+
+  var idx=EXPERTS.length,moving=false,timer=null;
+  function getStep(){
+    var card=track.children[0];
+    if(!card)return 0;
+    var gap=parseFloat(getComputedStyle(track).gap)||16;
+    return card.getBoundingClientRect().width+gap;
+  }
+  function setPos(animate){
+    track.style.transition=animate?'transform .7s cubic-bezier(.22,1,.36,1)':'none';
+    track.style.transform='translate3d('+(-idx*getStep())+'px,0,0)';
+  }
+  function stepLeftToRight(){
+    if(moving||document.hidden)return;
+    moving=true;
+    idx--;
+    setPos(true);
+  }
+  track.addEventListener('transitionend',function(e){
+    if(e.propertyName!=='transform')return;
+    moving=false;
+    if(idx<=0){
+      idx=EXPERTS.length;
+      setPos(false);
+      void track.offsetWidth;
+    }
+  });
+
+  function start(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    stop();
+    timer=setInterval(stepLeftToRight,2600);
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+
+  setPos(false);
+  start();
+  stage.addEventListener('mouseenter',stop);
+  stage.addEventListener('mouseleave',start);
+  window.addEventListener('resize',function(){moving=false;setPos(false);});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){stop();moving=false;}else{setPos(false);start();}
+  });
+})();
 </script>
 </body>
 </html>
