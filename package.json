@@ -5,6 +5,7 @@
   "description": "Madhavbaug Tele & Video Consultation Landing Page",
   "scripts": {
     "dev": "serve . -l 8080",
+    "dev:vercel": "vercel dev",
     "build": "node scripts/build.mjs",
     "preview": "serve dist -l 4173",
     "deploy": "vercel",

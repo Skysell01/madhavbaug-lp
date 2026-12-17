@@ -110,15 +110,20 @@ header.scrolled{box-shadow:0 8px 28px rgba(0,103,137,.1);background:rgba(255,255
 .modes label b{font-size:20px;line-height:1}
 .modes input:checked+label{border-color:#9A1330;background:#FDF3F5;color:#9A1330;transform:scale(1.03);box-shadow:0 6px 16px rgba(154,19,48,.12)}
 .f{margin-bottom:10px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .f label{display:block;font-size:12px;font-weight:500;margin-bottom:4px;color:#4A5B65}
-.f input{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #D5E6EC;border-radius:12px;outline:none;transition:.25s;background:#F9FCFD}
-.f input:focus{border-color:#006789;background:#FFFFFF;box-shadow:0 0 0 4px rgba(0,103,137,.1)}
-.f input.err{border-color:#D32F2F;animation:shake .35s ease}
+.f input,.f select{width:100%;font-family:inherit;font-size:14.5px;padding:11px 13px;border:1.5px solid #D5E6EC;border-radius:12px;outline:none;transition:.25s;background:#F9FCFD;color:#1B2A33}
+.f input:focus,.f select:focus{border-color:#006789;background:#FFFFFF;box-shadow:0 0 0 4px rgba(0,103,137,.1)}
+.f input.err,.f select.err{border-color:#D32F2F;animation:shake .35s ease}
+.chk{display:flex;align-items:flex-start;gap:8px;margin:8px 0 10px;font-size:11.5px;line-height:1.35;color:#4A5B65;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:1px;accent-color:#9A1330;flex-shrink:0;cursor:pointer}
+.chk.err{color:#D32F2F;animation:shake .35s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .card .btn{width:100%;margin-top:4px}
 .form-alert{display:none;margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:#FDF2F2;border:1px solid #F5C2C7;color:#9A1330;font-size:12.5px;font-weight:500;text-align:center}
 .form-alert.show{display:block;animation:shake .35s ease}
 .note{font-size:11px;color:#7A8A93;text-align:center;margin-top:8px}
+.emerg{font-size:10.5px;color:#7A8A93;text-align:center;margin-top:6px;line-height:1.35}
 .ok{display:none;text-align:center;padding:18px 6px}
 .ok.show{display:block;animation:pop .5s ease}
 .ok .tick{width:64px;height:64px;border-radius:50%;background:#E6F6EE;color:#2EAF6B;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
@@ -331,10 +336,29 @@ fbq('track', 'PageView');
           </div>
           <div class="f"><label for="nm">Full Name</label><input id="nm" name="name" type="text" placeholder="Enter your name" autocomplete="name"></div>
           <div class="f"><label for="ph">Contact Number</label><input id="ph" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div>
-          <div class="f"><label for="ct">City</label><input id="ct" name="city" type="text" placeholder="Your city" autocomplete="address-level2"></div>
+          <div class="f-row">
+            <div class="f"><label for="ct">City</label><input id="ct" name="city" type="text" placeholder="Your city" autocomplete="address-level2"></div>
+            <div class="f"><label for="pc">Pincode</label><input id="pc" name="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" autocomplete="postal-code"></div>
+          </div>
+          <div class="f">
+            <label for="cc">Health Concern</label>
+            <select id="cc" name="concernCode">
+              <option value="AZC-GENERAL">General Consultation (Heart / Diabetes / BP)</option>
+              <option value="AZ-WEIGHT">Weight &amp; Metabolism (Obesity)</option>
+              <option value="AZ-WELLNESS">General Wellness &amp; Detox</option>
+              <option value="AZ-STRESS">Stress &amp; Sleep</option>
+              <option value="AZ-JOINT">Joint &amp; Back Pain</option>
+              <option value="AZ-DIGEST">Digestive Health</option>
+              <option value="AZ-RESP">Respiratory &amp; Immunity</option>
+              <option value="AZ-SKINHAIR">Skin &amp; Hair</option>
+              <option value="AZ-WOMEN">Women's Health</option>
+            </select>
+          </div>
+          <label class="chk" id="chkLbl"><input type="checkbox" id="consent" name="consent" checked><span>I agree to be contacted by Madhavbaug / Ayurvedic Zone regarding my enquiry.</span></label>
           <div class="form-alert" id="formAlert" role="alert"></div>
           <button class="btn btn-m pulse" type="submit" id="sbtn">Request Consultation</button>
           <p class="note">🔒 Your details are kept private.</p>
+          <p class="emerg">Not for emergencies. If you have chest pain, difficulty breathing or another emergency, call 112 now.</p>
         </form>
       </div>
       <div class="ok" id="okBox">
@@ -566,23 +590,38 @@ var co=new IntersectionObserver(function(e){e.forEach(function(x){
   requestAnimationFrame(tick);co.unobserve(el)})},{threshold:.45});
 document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
 
-/* ===== Lead form ===== */
-var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycby9dPyH5irXnyM3qJ14IGbe4rjVHjRZmH5-r1GCnu-AIJfkovilMQoTugFm1qurD5q0/exec';
+/* ===== Lead form -> Vercel /api/lead (Google Sheet + Ayurvedic Zone CRM) ===== */
+var FORM_ENDPOINT='/api/lead';
 
-var form=document.getElementById('leadForm'),alertBox=document.getElementById('formAlert');
+var form=document.getElementById('leadForm'),alertBox=document.getElementById('formAlert'),chkLbl=document.getElementById('chkLbl');
 form.addEventListener('submit',function(ev){
   ev.preventDefault();
-  var n=form.name,p=form.phone,c=form.city,ok=true;
+  var n=form.name,p=form.phone,c=form.city,pc=form.pincode,cc=form.concernCode,cs=form.consent,ok=true;
   alertBox.classList.remove('show');alertBox.textContent='';
-  [n,p,c].forEach(function(i){i.classList.remove('err')});
+  chkLbl.classList.remove('err');
+  [n,p,c,pc,cc].forEach(function(i){i.classList.remove('err')});
   if(n.value.trim().length<2){n.classList.add('err');ok=false}
   if(!/^[6-9]\d{9}$/.test(p.value.trim())){p.classList.add('err');ok=false}
   if(c.value.trim().length<2){c.classList.add('err');ok=false}
+  if(!/^[1-9]\d{5}$/.test(pc.value.trim())){pc.classList.add('err');ok=false}
+  if(!cc.value){cc.classList.add('err');ok=false}
+  if(!cs.checked){chkLbl.classList.add('err');ok=false}
   if(!ok)return;
 
   var q=new URLSearchParams(location.search);
-  var data={name:n.value.trim(),phone:p.value.trim(),city:c.value.trim(),
-    mode:form.mode.value,source:q.get('utm_source')||'',campaign:q.get('utm_campaign')||'',page:location.href};
+  var data={
+    name:n.value.trim(),
+    phone:p.value.trim(),
+    city:c.value.trim(),
+    pincode:pc.value.trim(),
+    concernCode:cc.value,
+    consent:true,
+    mode:form.mode.value,
+    source:q.get('utm_source')||'',
+    medium:q.get('utm_medium')||'',
+    campaign:q.get('utm_campaign')||'',
+    page:location.href
+  };
 
   var btn=document.getElementById('sbtn');btn.disabled=true;btn.textContent='Sending...';
   function resetBtn(){btn.disabled=false;btn.textContent='Request Consultation';}
@@ -596,8 +635,7 @@ form.addEventListener('submit',function(ev){
     document.getElementById('okBox').classList.add('show');
     if(typeof fbq==='function'){fbq('track','Lead',{content_name:data.mode});}
   }
-  if(!FORM_ENDPOINT){setTimeout(done,700);return}
-  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
     .then(function(r){return r.json()})
     .then(function(res){
       if(res&&res.status==='duplicate'){
@@ -606,14 +644,14 @@ form.addEventListener('submit',function(ev){
         showAlert(res.message||'You already submitted. Please wait for 24 hours.');
         return;
       }
-      if(res&&res.status==='error'){
+      if(!res||res.status!=='success'){
         resetBtn();
-        showAlert(res.message||'Something went wrong. Please try again.');
+        showAlert((res&&res.message)||'Something went wrong. Please try again.');
         return;
       }
       done();
     })
-    .catch(function(){resetBtn();showAlert('Something went wrong. Please call +91 76888 30111.')});
+    .catch(function(){resetBtn();showAlert('Something went wrong. Please call +91 88799 47994.')});
 });
 
 /* ===== Meet Our Medical Experts (5-card left-to-right loop) ===== */

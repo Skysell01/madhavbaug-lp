@@ -36,12 +36,15 @@ function getOrCreateSheet_() {
       'Name',
       'Phone',
       'City',
+      'Pincode',
+      'Concern Code',
       'Consultation Mode',
+      'Partner Lead ID',
       'UTM Source',
       'UTM Campaign',
       'Page URL'
     ]);
-    sheet.getRange(1, 1, 1, 8).setFontWeight('bold');
+    sheet.getRange(1, 1, 1, 11).setFontWeight('bold');
     sheet.setFrozenRows(1);
   }
   return sheet;
@@ -62,7 +65,10 @@ function doPost(e) {
     var name = String(data.name || '').trim();
     var phone = normalizePhone_(data.phone);
     var city = String(data.city || '').trim();
+    var pincode = String(data.pincode || '').trim();
+    var concernCode = String(data.concernCode || '').trim();
     var mode = String(data.mode || '').trim();
+    var partnerLeadId = String(data.partnerLeadId || '').trim();
     var source = String(data.source || '').trim();
     var campaign = String(data.campaign || '').trim();
     var page = String(data.page || '').trim();
@@ -97,7 +103,10 @@ function doPost(e) {
       name,
       "'" + phone,
       city,
+      pincode ? "'" + pincode : '',
+      concernCode,
       mode,
+      partnerLeadId,
       source,
       campaign,
       page
